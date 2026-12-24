@@ -10,31 +10,30 @@
     for (const b of all('.lang button')) b.setAttribute('aria-pressed', b.id === 'lang-' + l);
   };
   setLang(root.dataset.lang);
-  for (const l of ['en', 'vi']) $('lang-' + l).onclick = () => { try { localStorage.setItem('lang', l); } catch (e) {} morph(() => { setLang(l); measure(); frame(); }); };
+  for (const l of ['en', 'vi']) $('lang-' + l).onclick = () => { try { localStorage.setItem('lang', l); } catch (e) {} morph(() => { setLang(l); measure(); frame(); draw(); }); };
 
   // scroll drives the bay: each story step is one camera stop
-  let bay = null, stops = [], end = 0, workTop = 0, hidden = false, busy = false, parts = [];
-  const links = all('.links a'), steps = all('.step');
+  let bay = null, stops = [], end = 0, workTop = 0, storyTop = 0, aboutTop = 0, hidden = false, busy = false, parts = [];
+  const links = all('.links a'), steps = all('.step'), cams = steps.map(s => +s.id.slice(1)); // camera stop of each step
   const measure = () => {
     const y = e => e.getBoundingClientRect().top + scrollY;
-    stops = [0, ...steps.map(s => y(s) + s.offsetHeight / 2 - innerHeight / 2)]; workTop = y($('work')); end = y($('contact')); parts = links.map(a => y(document.querySelector(a.hash)));
+    stops = steps.map(s => y(s) + s.offsetHeight / 2 - innerHeight / 2); storyTop = y($('story')); aboutTop = y($('about')); workTop = y($('work')); end = y($('contact')); parts = links.map(a => y(document.querySelector(a.hash)));
   };
   const frame = () => {
     busy = false; const y = scrollY, h = innerHeight; let i = 0; while (i < stops.length - 2 && y > stops[i + 1]) i++;
-    const v = i + clamp((y - stops[i]) / (stops[i + 1] - stops[i] || 1)), atEnd = y + h > end, covered = y > workTop && !atEnd;
+    const k0 = clamp((y - stops[i]) / (stops[i + 1] - stops[i] || 1)), top = y + h <= storyTop, v = top ? 0 : cams[i] + (cams[i + 1] - cams[i]) * k0, atEnd = y + h > end, covered = !atEnd && (y > workTop || top && y > aboutTop);
     if (bay) {
       if (covered) hidden = true;
       if (atEnd) { const k = 5.5 + .5 * clamp((y + h - end) / (h * .8)); hidden ? bay.jump(k) : bay.go(k); hidden = false; } else if (!covered) { hidden ? bay.jump(v) : bay.go(v); hidden = false; }
       bay.run(!covered);
     }
-    root.classList.toggle('at-top', y < h * .4); root.classList.toggle('at-end', atEnd); $('nav').classList.toggle('solid', y > workTop - 60);
+    root.classList.toggle('at-top', y < h * .4); root.classList.toggle('at-end', atEnd); $('nav').classList.toggle('solid', y > aboutTop - 60 && y < storyTop - 60 || y > workTop - 60); $('skip').classList.toggle('on', y > storyTop - h * .4 && y < workTop - h * .9);
     $('tags')?.classList.toggle('on', v > .72 && v < 1.45 && !atEnd);
-    steps.forEach((s, k) => { const d = (y - stops[k + 1]) / h, t = s.firstElementChild, o = calm ? 1 : clamp(1.55 - Math.abs(d) * 2.6); t.style.setProperty('--o', o.toFixed(3)); t.style.setProperty('--s', calm ? 0 : (-d * 60).toFixed(1) + 'px'); });
+    steps.forEach((s, k) => { const more = s.querySelector('details[open]'), d = (y - stops[k]) / h, t = s.firstElementChild, o = calm ? 1 : clamp(1.5 - Math.abs(d) * 2.4); if (more && Math.abs(d) > .6) more.open = false; t.style.setProperty('--o', o.toFixed(3)); t.style.setProperty('--s', calm ? 0 : (-d * 60).toFixed(1) + 'px'); });
     const n = parts.findLastIndex(p => y + h * .4 >= p); links.forEach((a, k) => k === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   };
   const ask = () => { if (!busy) { busy = true; requestAnimationFrame(frame); } };
   addEventListener('scroll', ask, {passive: true}); addEventListener('resize', () => { measure(); ask(); }); addEventListener('load', () => { measure(); ask(); }); new ResizeObserver(() => { measure(); ask(); }).observe(document.body); measure(); frame();
-  for (const a of all('a[href="#s1"]')) a.onclick = e => { e.preventDefault(); scrollTo({top: stops[1], behavior: calm ? 'auto' : 'smooth'}); }; // land where the camera rests
 
   // the 3D scene is an extra: without WebGL the still picture stays
   import('./scene.js').then(m => {
@@ -58,30 +57,29 @@
   const test = () => {
     const s = cmd.value.replace(/\n/g, ' '), exe = (s.trim().match(/^"([^"]+)"|^\S+/) || [''])[0].replace(/"/g, ''), ps = /(^|\\)(powershell|pwsh)(\.exe)?$/i.test(exe), m = s.match(flag), hit = ps && m, v = $('verdict');
     v.dataset.hit = hit ? 1 : 0; v.firstElementChild.innerHTML = hit ? two('Alert, high', 'Cảnh báo, mức cao') : two('No alert', 'Không cảnh báo');
-    v.lastElementChild.innerHTML = hit ? two('ATT&amp;CK T1059.001 and T1027.010. The marked part gave it away.', 'ATT&amp;CK T1059.001 và T1027.010. Phần được tô là thứ tố cáo nó.') : !ps ? two('The program is not PowerShell, so this rule stays quiet.', 'Chương trình không phải PowerShell nên luật này im lặng.') : two('PowerShell, but no flag followed by an encoded payload.', 'Có PowerShell nhưng không có cờ kèm nội dung mã hóa.');
-    const pre = $('mark'); pre.textContent = ''; if (m) { const k = document.createElement('mark'); k.textContent = m[0].trim(); pre.append(s.slice(0, m.index + 1), k, s.slice(m.index + m[0].length)); } else pre.textContent = s;
+    v.lastElementChild.innerHTML = hit ? two('A hidden, encoded command was found. An analyst would be notified.', 'Phát hiện lệnh bị mã hóa để che giấu. Analyst sẽ nhận được thông báo.') : !ps ? two('This is not PowerShell, so the rule does not apply.', 'Đây không phải PowerShell nên luật không áp dụng.') : two('An ordinary command. Nobody is disturbed.', 'Lệnh bình thường, không làm phiền ai.');
   };
-  const picks = [['Different case', 'Đổi hoa thường', 'PowerShell.exe -eNcOdEdCoMmAnD dwBoAG8AYQBtAGkA'], ['Shortest flag', 'Cờ ngắn nhất', 'pwsh.exe /ec dwBoAG8AYQBtAGkA'], ['Normal script', 'Script bình thường', 'powershell.exe -ExecutionPolicy Bypass -File C:\\Scripts\\backup.ps1'], ['Only the word', 'Chỉ nhắc tới cờ', 'powershell.exe -Command "Write-Host -enc test"']];
+  const picks = [['Attack command', 'Lệnh tấn công', cmd.value], ['Disguised attack', 'Tấn công ngụy trang', 'PowerShell.exe -eNcOdEdCoMmAnD dwBoAG8AYQBtAGkA'], ['Normal command', 'Lệnh bình thường', 'powershell.exe -ExecutionPolicy Bypass -File C:\\Scripts\\backup.ps1']];
   $('picks').innerHTML = picks.map(p => `<button type="button">${two(p[0], p[1])}</button>`).join(''); [...$('picks').children].forEach((b, i) => b.onclick = () => { cmd.value = picks[i][2]; test(); }); cmd.oninput = test; test();
 
   // TrustWatch replay: scenario A3, times and scores from the recorded run
-  const run = [[42, 22, 'ALLOW', 'The owner works as usual from a verified laptop.', 'Chủ phiên làm việc bình thường từ laptop đã xác minh.'], [52, 58, 'STEP-UP', 'The stolen token appears on another network without the device proof. MFA is demanded.', 'Token bị đánh cắp xuất hiện ở mạng khác, không có bằng chứng thiết bị. Hệ thống đòi MFA.'], [54, 100, 'REVOKE', 'One token in two places: replay confirmed. The session is closed for everyone.', 'Một token ở hai nơi cùng lúc: xác nhận bị dùng lại. Phiên bị đóng với tất cả.']];
+  const run = [[42, 22, ['Allowed', 'Cho phép'], 'The real user works as usual.', 'Người dùng thật làm việc bình thường.'], [52, 58, ['Extra check', 'Hỏi thêm mã'], 'The stolen session appears on another network and device. An extra login code is demanded.', 'Phiên bị đánh cắp xuất hiện ở mạng và thiết bị khác. Hệ thống đòi thêm mã xác thực.'], [54, 100, ['Closed', 'Khóa phiên'], 'The same session is in use in two places, so it was stolen. It is closed for everyone.', 'Một phiên dùng ở hai nơi cùng lúc, tức là đã bị đánh cắp. Hệ thống khóa phiên với tất cả.']];
   const plot = $('plot'), NS = {fill: 'none', stroke: 'currentColor'}; let T = 56, raf = 0;
   const draw = () => {
-    const W = plot.clientWidth, H = plot.clientHeight; if (!W) return; const L = 0, R = W - 12, B = H - 34, X = t => L + (t - 41) / 15 * (R - L), Y = v => B - v / 100 * (B - 34), lim = [[30, 'MONITOR'], [50, 'STEP-UP'], [70, 'RESTRICT'], [85, 'REVOKE']];
+    const W = plot.clientWidth, H = plot.clientHeight; if (!W) return; const L = 0, R = W - 12, B = H - 34, X = t => L + (t - 41) / 15 * (R - L), Y = v => B - v / 100 * (B - 34), lim = [[30, 'Watch', 'Theo dõi'], [50, 'Extra check', 'Hỏi thêm mã'], [70, 'Limit access', 'Hạn chế quyền'], [85, 'Close session', 'Khóa phiên']];
     let d = '', v = 0, k = -1; run.forEach((r, i) => { if (T >= r[0]) { k = i; } });
     for (let t = 42; t <= Math.min(T, 56); t += .1) { const i = t < 52 ? 0 : t < 54 ? 1 : 2, a = run[i], b = run[i + 1]; v = b ? a[1] + (b[1] - a[1]) * clamp((t - a[0]) / (b[0] - a[0])) : 100; d += (d ? 'L' : 'M') + X(t).toFixed(1) + ',' + Y(v).toFixed(1); }
     const x = X(clamp(T, 42, 56));
-    plot.innerHTML = `<rect x="0" y="${Y(100)}" width="${W}" height="${Y(85) - Y(100)}" fill="#6d1c0e"/>` + lim.map(([n, s]) => `<path d="M0,${Y(n)}H${W}" stroke="currentColor" stroke-opacity=".38"/><text x="8" y="${Y(n) - 7}">${s}</text>`).join('') + (W < 500 ? [42, 48, 54] : [42, 46, 50, 54]).map(t => `<text x="${X(t)}" y="${H - 8}" text-anchor="${t === 42 ? 'start' : 'middle'}">19:18:${t}</text>`).join('') +
+    plot.innerHTML = `<rect x="0" y="${Y(100)}" width="${W}" height="${Y(85) - Y(100)}" fill="#6d1c0e"/>` + lim.map(([n, e, vi]) => `<path d="M0,${Y(n)}H${W}" stroke="currentColor" stroke-opacity=".38"/><text x="8" y="${Y(n) - 7}">${root.dataset.lang === 'vi' ? vi : e}</text>`).join('') + (W < 500 ? [42, 48, 54] : [42, 46, 50, 54]).map(t => `<text x="${X(t)}" y="${H - 8}" text-anchor="${t === 42 ? 'start' : 'middle'}">19:18:${t}</text>`).join('') +
       (d ? `<path d="${d}L${x},${B}L${X(42)},${B}Z" fill="#ffcf73" fill-opacity=".2"/><path d="${d}" fill="none" stroke="#ffcf73" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>` : '') + run.map(r => T >= r[0] ? `<circle cx="${X(r[0])}" cy="${Y(r[1])}" r="10" fill="#a5341f" stroke="#ffcf73" stroke-width="5"/><text x="${X(r[0]) + (r[0] === 54 ? 0 : 14)}" y="${Y(r[1]) + (r[0] === 54 ? -20 : 32)}" text-anchor="${r[0] === 54 ? 'middle' : 'start'}" style="font-size:20px;font-weight:600">${r[1]}</text>` : '').join('');
-    const s = run[Math.max(0, k)]; $('risk').textContent = s[1]; if ($('dec').textContent !== s[2] || !$('why').innerHTML) { $('dec').textContent = s[2]; $('why').innerHTML = two(s[3], s[4]); }
+    const s = run[Math.max(0, k)]; $('risk').textContent = s[1]; if ($('dec').dataset.k !== String(s[1])) { $('dec').dataset.k = s[1]; $('dec').innerHTML = two(...s[2]); $('why').innerHTML = two(s[3], s[4]); }
   };
   const replay = () => { cancelAnimationFrame(raf); if (calm) { T = 56; return draw(); } const t0 = performance.now(), go = t => { T = 42 + Math.max(0, t - t0) / 1000 * 1.9; if (T > 56) T = 56; draw(); if (T < 56) raf = requestAnimationFrame(go); }; T = 42; raf = requestAnimationFrame(go); };
   new ResizeObserver(draw).observe(plot); $('again').onclick = replay;
 
   // reveals
   const once = (els, f, o) => { const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); f(e.target); } }, o); els.forEach(e => io.observe(e)); };
-  const rv = all('.head,.screen,.three>div,.two>div,.score>div,.skills>div,.edu,.dawn h2'); rv.forEach(e => e.classList.add('rv')); once(rv, e => e.classList.add('in'), {rootMargin: '0px 0px -7% 0px'}); if (!calm) once([plot], replay, {threshold: .4});
+  const rv = all('.brief>*,.head,.screen,.three>div,.two>div,.score>div,.skills>div,.edu,.dawn h2'); rv.forEach(e => e.classList.add('rv')); once(rv, e => e.classList.add('in'), {rootMargin: '0px 0px -7% 0px'}); if (!calm) once([plot], replay, {threshold: .4});
 
   // copy address
   $('copy').onclick = async e => {
