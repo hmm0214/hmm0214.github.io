@@ -10,37 +10,18 @@
     for (const b of all('.lang button')) b.setAttribute('aria-pressed', b.id === 'lang-' + l);
   };
   setLang(root.dataset.lang);
-  for (const l of ['en', 'vi']) $('lang-' + l).onclick = () => { try { localStorage.setItem('lang', l); } catch (e) {} morph(() => { setLang(l); measure(); frame(); draw(); }); };
+  for (const l of ['en', 'vi']) $('lang-' + l).onclick = () => { try { localStorage.setItem('lang', l); } catch (e) {} morph(() => { setLang(l); draw(); }); };
 
-  // scroll drives the bay: each story step is one camera stop
-  let bay = null, stops = [], end = 0, workTop = 0, storyTop = 0, aboutTop = 0, hidden = false, busy = false, parts = [];
-  const links = all('.links a'), steps = all('.step'), cams = steps.map(s => +s.id.slice(1)); // camera stop of each step
-  const measure = () => {
-    const y = e => e.getBoundingClientRect().top + scrollY;
-    stops = steps.map(s => y(s) + s.offsetHeight / 2 - innerHeight / 2); storyTop = y($('story')); aboutTop = y($('about')); workTop = y($('work')); end = y($('contact')); parts = links.map(a => y(document.querySelector(a.hash)));
-  };
-  const frame = () => {
-    busy = false; const y = scrollY, h = innerHeight; let i = 0; while (i < stops.length - 2 && y > stops[i + 1]) i++;
-    const k0 = clamp((y - stops[i]) / (stops[i + 1] - stops[i] || 1)), top = y + h <= storyTop, v = top ? 0 : cams[i] + (cams[i + 1] - cams[i]) * k0, atEnd = y + h > end, covered = !atEnd && (y > workTop || top && y > aboutTop);
-    if (bay) {
-      if (covered) hidden = true;
-      if (atEnd) { const k = 5.5 + .5 * clamp((y + h - end) / (h * .8)); hidden ? bay.jump(k) : bay.go(k); hidden = false; } else if (!covered) { hidden ? bay.jump(v) : bay.go(v); hidden = false; }
-      bay.run(!covered);
-    }
-    root.classList.toggle('at-top', y < h * .4); root.classList.toggle('at-end', atEnd); $('nav').classList.toggle('solid', y > aboutTop - 60 && y < storyTop - 60 || y > workTop - 60);
-    $('tags')?.classList.toggle('on', v > .72 && v < 1.45 && !atEnd);
-    steps.forEach((s, k) => { const d = (y - stops[k]) / h, t = s.firstElementChild, o = calm ? 1 : clamp(1.5 - Math.abs(d) * 2.4); t.style.setProperty('--o', o.toFixed(3)); t.style.setProperty('--s', calm ? 0 : (-d * 60).toFixed(1) + 'px'); });
-    const n = parts.findLastIndex(p => y + h * .4 >= p); links.forEach((a, k) => k === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-  };
-  const ask = () => { if (!busy) { busy = true; requestAnimationFrame(frame); } };
-  addEventListener('scroll', ask, {passive: true}); addEventListener('resize', () => { measure(); ask(); }); addEventListener('load', () => { measure(); ask(); }); new ResizeObserver(() => { measure(); ask(); }).observe(document.body); measure(); frame();
+  // menu: mark the current section
+  const links = all('.links a'), parts = links.map(a => document.querySelector(a.hash)); let busy = false;
+  const frame = () => { busy = false; const n = scrollY + innerHeight > root.scrollHeight - 4 ? parts.length - 1 : parts.findLastIndex(p => p.getBoundingClientRect().top < innerHeight * .4); links.forEach((a, k) => k === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
+  addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(frame); } }, {passive: true}); frame();
 
-  // the 3D scene is an extra: without WebGL the still picture stays
-  import('./scene.js').then(m => {
-    const c = $('bay'); c.addEventListener('ready', () => root.classList.add('live'), {once: true});
-    c.addEventListener('tooslow', () => { root.classList.remove('live'); $('tags').remove(); }, {once: true}); // keep the still picture on weak machines
-    bay = m.start(c, {calm, labels: Object.fromEntries(all('#tags>div').map(d => [d.dataset.k, d]))}); window.bay = bay; hidden = true; frame();
-  }).catch(e => console.warn('3D scene unavailable:', e.message));
+  // the monitoring screen: rows arrive one by one, then it stays still long enough to read
+  const scr = $('scr'), rows = [...scr.querySelectorAll('li')]; let timers = [], seen = true;
+  const show = n => { rows.forEach((r, i) => r.classList.toggle('on', i < n)); scr.classList.toggle('red', n > 2); };
+  const play = () => { timers.forEach(clearTimeout); timers = [300, 1500, 3000, 4600].map((t, i) => setTimeout(show, t, i + 1)); show(0); timers.push(setTimeout(() => seen ? play() : timers.push(setInterval(() => seen && play(), 800)), 12500)); };
+  if (calm) show(4); else { new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(scr); play(); }
 
   // screenshots
   const tabs = all('.tabs button'); let pick;
@@ -79,7 +60,7 @@
 
   // reveals
   const once = (els, f, o) => { const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); f(e.target); } }, o); els.forEach(e => io.observe(e)); };
-  const rv = all('.facts>div,.qa>div,.res,.try,.skills>div,.band h2'); rv.forEach(e => e.classList.add('rv')); once(rv, e => e.classList.add('in'), {rootMargin: '0px 0px -7% 0px'}); all('.tec').forEach(d => d.ontoggle = () => { measure(); draw(); if (d.open && d.contains(plot)) replay(); }); 
+  const rv = all('.facts>div,.how>li,.qa>div,.res,.team,.skills>div,.band h2'); rv.forEach(e => e.classList.add('rv')); once(rv, e => e.classList.add('in'), {rootMargin: '0px 0px -7% 0px'}); all('.tec').forEach(d => d.ontoggle = () => { draw(); if (d.open && d.contains(plot)) replay(); }); 
 
   // copy address
   $('copy').onclick = async e => {
