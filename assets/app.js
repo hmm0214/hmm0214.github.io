@@ -27,9 +27,9 @@
       if (atEnd) { const k = 5.5 + .5 * clamp((y + h - end) / (h * .8)); hidden ? bay.jump(k) : bay.go(k); hidden = false; } else if (!covered) { hidden ? bay.jump(v) : bay.go(v); hidden = false; }
       bay.run(!covered);
     }
-    root.classList.toggle('at-top', y < h * .4); root.classList.toggle('at-end', atEnd); $('nav').classList.toggle('solid', y > aboutTop - 60 && y < storyTop - 60 || y > workTop - 60); $('skip').classList.toggle('on', y > storyTop - h * .4 && y < workTop - h * .9);
+    root.classList.toggle('at-top', y < h * .4); root.classList.toggle('at-end', atEnd); $('nav').classList.toggle('solid', y > aboutTop - 60 && y < storyTop - 60 || y > workTop - 60);
     $('tags')?.classList.toggle('on', v > .72 && v < 1.45 && !atEnd);
-    steps.forEach((s, k) => { const more = s.querySelector('details[open]'), d = (y - stops[k]) / h, t = s.firstElementChild, o = calm ? 1 : clamp(1.5 - Math.abs(d) * 2.4); if (more && Math.abs(d) > .6) more.open = false; t.style.setProperty('--o', o.toFixed(3)); t.style.setProperty('--s', calm ? 0 : (-d * 60).toFixed(1) + 'px'); });
+    steps.forEach((s, k) => { const d = (y - stops[k]) / h, t = s.firstElementChild, o = calm ? 1 : clamp(1.5 - Math.abs(d) * 2.4); t.style.setProperty('--o', o.toFixed(3)); t.style.setProperty('--s', calm ? 0 : (-d * 60).toFixed(1) + 'px'); });
     const n = parts.findLastIndex(p => y + h * .4 >= p); links.forEach((a, k) => k === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   };
   const ask = () => { if (!busy) { busy = true; requestAnimationFrame(frame); } };
@@ -55,12 +55,12 @@
   // the Sigma rule: detections/sigma/windows/proc_creation_win_powershell_encoded_command.yml
   const flag = /[ ][-/–—―]e(c|n|nc|nco[a-z]*)?[ ]+[a-z0-9+/]{12,}/i, cmd = $('cmd');
   const test = () => {
-    const s = cmd.value.replace(/\n/g, ' '), exe = (s.trim().match(/^"([^"]+)"|^\S+/) || [''])[0].replace(/"/g, ''), ps = /(^|\\)(powershell|pwsh)(\.exe)?$/i.test(exe), m = s.match(flag), hit = ps && m, v = $('verdict');
-    v.dataset.hit = hit ? 1 : 0; v.firstElementChild.innerHTML = hit ? two('Alert, high', 'Cảnh báo, mức cao') : two('No alert', 'Không cảnh báo');
-    v.lastElementChild.innerHTML = hit ? two('A hidden, encoded command was found. An analyst would be notified.', 'Phát hiện lệnh bị mã hóa để che giấu. Analyst sẽ nhận được thông báo.') : !ps ? two('This is not PowerShell, so the rule does not apply.', 'Đây không phải PowerShell nên luật không áp dụng.') : two('An ordinary command. Nobody is disturbed.', 'Lệnh bình thường, không làm phiền ai.');
+    const s = cmd.textContent, exe = (s.trim().match(/^"([^"]+)"|^\S+/) || [''])[0].replace(/"/g, ''), ps = /(^|\\)(powershell|pwsh)(\.exe)?$/i.test(exe), m = s.match(flag), hit = ps && m, v = $('verdict');
+    v.dataset.hit = hit ? 1 : 0; v.firstElementChild.innerHTML = hit ? two('Attack detected', 'Phát hiện tấn công') : two('Safe, no alert', 'An toàn, không cảnh báo');
+    v.lastElementChild.innerHTML = hit ? two('The command hides its real content. The security team gets an alert.', 'Lệnh cố che giấu nội dung thật. Đội an ninh nhận được cảnh báo.') : !ps ? two('This is not PowerShell, so the rule does not apply.', 'Đây không phải PowerShell nên luật không áp dụng.') : two('An ordinary command. Nobody is disturbed.', 'Lệnh bình thường, không làm phiền ai.');
   };
-  const picks = [['Attack command', 'Lệnh tấn công', cmd.value], ['Disguised attack', 'Tấn công ngụy trang', 'PowerShell.exe -eNcOdEdCoMmAnD dwBoAG8AYQBtAGkA'], ['Normal command', 'Lệnh bình thường', 'powershell.exe -ExecutionPolicy Bypass -File C:\\Scripts\\backup.ps1']];
-  $('picks').innerHTML = picks.map(p => `<button type="button">${two(p[0], p[1])}</button>`).join(''); [...$('picks').children].forEach((b, i) => b.onclick = () => { cmd.value = picks[i][2]; test(); }); cmd.oninput = test; test();
+  const picks = [['Attack command', 'Lệnh tấn công', 'powershell.exe -NoP -W Hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQA'], ['Disguised attack', 'Tấn công ngụy trang', 'PowerShell.exe -eNcOdEdCoMmAnD dwBoAG8AYQBtAGkA'], ['Normal command', 'Lệnh bình thường', 'powershell.exe -ExecutionPolicy Bypass -File C:\\Scripts\\backup.ps1']];
+  $('picks').innerHTML = picks.map(p => `<button type="button">${two(p[0], p[1])}</button>`).join(''); const send = i => { cmd.textContent = picks[i][2]; [...$('picks').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); test(); }; [...$('picks').children].forEach((b, i) => b.onclick = () => send(i)); send(0);
 
   // TrustWatch replay: scenario A3, times and scores from the recorded run
   const run = [[42, 22, ['Allowed', 'Cho phép'], 'The real user works as usual.', 'Người dùng thật làm việc bình thường.'], [52, 58, ['Extra check', 'Hỏi thêm mã'], 'The stolen session appears on another network and device. An extra login code is demanded.', 'Phiên bị đánh cắp xuất hiện ở mạng và thiết bị khác. Hệ thống đòi thêm mã xác thực.'], [54, 100, ['Closed', 'Khóa phiên'], 'The same session is in use in two places, so it was stolen. It is closed for everyone.', 'Một phiên dùng ở hai nơi cùng lúc, tức là đã bị đánh cắp. Hệ thống khóa phiên với tất cả.']];
@@ -79,7 +79,7 @@
 
   // reveals
   const once = (els, f, o) => { const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); f(e.target); } }, o); els.forEach(e => io.observe(e)); };
-  const rv = all('.brief>*,.head,.screen,.three>div,.two>div,.score>div,.skills>div,.edu,.dawn h2'); rv.forEach(e => e.classList.add('rv')); once(rv, e => e.classList.add('in'), {rootMargin: '0px 0px -7% 0px'}); if (!calm) once([plot], replay, {threshold: .4});
+  const rv = all('.facts>div,.qa>div,.res,.try,.skills>div,.band h2'); rv.forEach(e => e.classList.add('rv')); once(rv, e => e.classList.add('in'), {rootMargin: '0px 0px -7% 0px'}); all('.tec').forEach(d => d.ontoggle = () => { measure(); draw(); if (d.open && d.contains(plot)) replay(); }); 
 
   // copy address
   $('copy').onclick = async e => {
