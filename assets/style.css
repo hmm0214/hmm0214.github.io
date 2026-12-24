@@ -98,3 +98,4 @@ footer{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
 @media print{.skip,.stage,nav,.try,.cta{display:none}body,.band,.end{background:#fff!important;color:#000}.step{height:auto}.step .txt,.hero{min-height:0;position:static;opacity:1!important}.js .rv{opacity:1;translate:0}.txt{text-shadow:none}}
 @media(max-width:400px){nav{gap:10px;padding-inline:14px}nav a{font-size:14px}.brand{font-size:17px!important;line-height:1!important}.links{gap:12px;flex:none}.lang button{min-width:36px;font-size:13px}}
+@media(min-width:1051px){#s1 h2{font-size:clamp(46px,5.2vw,84px)}}
