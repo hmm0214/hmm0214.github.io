@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kiet Nguyen, SOC analyst</title>
-<meta name="description" content="Kiet Nguyen (Nguyễn Tuấn Kiệt): SOC analyst candidate. Home SOC lab with Wazuh and Active Directory, an MSSP detection-as-code lab with Elastic and Splunk, and a Zero Trust continuous-authentication thesis.">
+<meta name="description" content="Kiet Nguyen (Nguyễn Tuấn Kiệt), SOC analyst candidate. Watch a real attack on my home lab unfold in 3D, and see the detections that now catch it.">
+<meta name="theme-color" content="#06212c">
 <meta property="og:title" content="Kiet Nguyen · SOC Analyst">
-<meta property="og:description" content="I build SOC labs, attack them with real tooling mapped to MITRE ATT&CK, and write the tested detections that close the gaps.">
+<meta property="og:description" content="Watch a real attack on my home lab unfold in 3D, and see the detections that now catch it.">
 <meta property="og:image" content="https://hmm0214.github.io/assets/og.png">
 <meta property="og:url" content="https://hmm0214.github.io/">
 <meta property="og:type" content="profile">
@@ -14,359 +15,80 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
-<script>{const r=document.documentElement,q=new URLSearchParams(location.search).get('lang');let l,t;try{l=localStorage.getItem('lang');t=localStorage.getItem('theme')}catch(e){}
-l=q==='vi'||q==='en'?q:l==='vi'?'vi':'en';r.classList.add('js');r.dataset.lang=r.lang=l;if(t==='dark'||t==='light')r.dataset.theme=t}</script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Phudu:wght@600;700;800&display=swap" rel="stylesheet">
+<script>{const r=document.documentElement,q=new URLSearchParams(location.search).get('lang');let l;try{l=localStorage.getItem('lang')}catch(e){}
+l=q==='vi'||q==='en'?q:l==='vi'?'vi':'en';r.classList.add('js');r.dataset.lang=r.lang=l}</script>
 <link rel="stylesheet" href="assets/style.css">
+<link rel="modulepreload" href="assets/lib/three.module.min.js">
 <script src="assets/app.js" defer></script>
 </head>
 <body>
+<div class="stage" id="stage" aria-hidden="true"><canvas id="bay"></canvas><div class="shade"></div>
+<div class="tags" id="tags"><div data-k="soc"><span>Wazuh<small>SIEM, SOAR</small></span></div><div data-k="dc"><span>DC01<small>Active Directory</small></span></div><div data-k="corp"><span><span class="en">54 users</span><span class="vi">54 người dùng</span><small>CORP</small></span></div><div data-k="fw"><span>OPNsense<small>firewall, IDS</small></span></div><div data-k="dmz"><span>WEB01<small>DMZ</small></span></div><div data-k="kali" class="foe"><span>Kali<small><span class="en">attacker</span><span class="vi">kẻ tấn công</span></small></span></div></div></div>
 
-<nav aria-label="Main">
-  <div class="wrap">
-    <a class="brand" href="#top"><i></i>Kiet Nguyen</a>
-    <div class="links">
-      <a href="#projects"><span class="en">Projects</span><span class="vi">Dự án</span></a>
-      <a href="#how"><span class="en">How I work</span><span class="vi">Cách làm việc</span></a>
-      <a href="#skills"><span class="en">Skills</span><span class="vi">Kỹ năng</span></a>
-      <a href="#education"><span class="en">Education</span><span class="vi">Học vấn</span></a>
-      <a href="#contact"><span class="en">Contact</span><span class="vi">Liên hệ</span></a>
-    </div>
-    <div class="lang" role="group" aria-label="Language">
-      <button id="lang-en" type="button" aria-pressed="true">EN</button>
-      <button id="lang-vi" type="button" aria-pressed="false">VI</button>
-    </div>
-    <button class="theme" id="theme" type="button" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
-  </div>
-  <div class="prog" id="prog" aria-hidden="true"></div>
+<nav aria-label="Main" id="nav">
+<a class="brand" href="#top"><span class="en">Kiet Nguyen</span><span class="vi">Tuấn Kiệt</span></a>
+<div class="links"><a href="#s1"><span class="en">The attack</span><span class="vi">Cuộc tấn công</span></a><a href="#work"><span class="en">Projects</span><span class="vi">Dự án</span></a><a href="#skills"><span class="en">Skills</span><span class="vi">Kỹ năng</span></a><a href="#contact"><span class="en">Contact</span><span class="vi">Liên hệ</span></a></div>
+<div class="lang" role="group" aria-label="Language"><button id="lang-en" type="button" aria-pressed="true">EN</button><button id="lang-vi" type="button" aria-pressed="false">VI</button></div>
 </nav>
 
-<header class="band hero" id="top">
-  <div class="wrap">
-    <div>
-      <div class="role"><b></b><span class="en">SOC Analyst · Detection Engineering</span><span class="vi">SOC Analyst · Detection Engineering</span></div>
-      <h1>Kiet Nguyen</h1>
-      <p class="native">Nguyễn Tuấn Kiệt</p>
-      <p class="lead en">Final-year IT student at the University of Science, VNU-HCM. I build realistic SOC labs, attack them with real tooling mapped to MITRE&nbsp;ATT&amp;CK, and write and test the detections that close the gaps.</p>
-      <p class="lead vi">Sinh viên năm cuối ngành Công nghệ Thông tin, Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM. Tôi tự dựng các lab SOC sát thực tế, tấn công chúng bằng công cụ thật theo MITRE&nbsp;ATT&amp;CK, rồi viết và kiểm thử các luật phát hiện để lấp những lỗ hổng tìm được.</p>
-      <p class="open en">Open to SOC Analyst (L1) and security internship roles.</p>
-      <p class="open vi">Đang tìm vị trí SOC Analyst (L1) hoặc thực tập an ninh mạng.</p>
-      <div class="cta">
-        <a class="btn solid" href="#projects"><span class="en">See my work</span><span class="vi">Xem dự án</span></a>
-        <a class="btn" href="mailto:nguyentuankietk43@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
-        <a class="btn" href="https://github.com/hmm0214"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
-      </div>
-    </div>
+<header class="hero" id="top"><div class="txt">
+<h1><span class="en">Kiet<br>Nguyen</span><span class="vi">Nguyễn<br>Tuấn Kiệt</span></h1>
+<p class="en role">SOC analyst, detection engineering</p><p class="vi role">SOC analyst, viết luật phát hiện tấn công</p>
+<p class="en lead">I build company networks, break into them, and write the rules that catch me next time. Final-year IT student at the University of Science, VNU-HCM, looking for a SOC L1 role or internship.</p><p class="vi lead">Tôi dựng mạng doanh nghiệp, tự tấn công vào đó, rồi viết luật để lần sau tóm được chính mình. Sinh viên năm cuối CNTT, Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM, đang tìm vị trí SOC L1 hoặc thực tập.</p>
+<div class="cta"><a class="btn solid" href="#s1"><span class="en">Watch the attack</span><span class="vi">Xem cuộc tấn công</span></a><a class="btn" href="mailto:nguyentuankietk43@gmail.com">Email</a><a class="btn" href="https://github.com/hmm0214">GitHub</a></div>
+</div></header>
 
-    <svg class="map" viewBox="0 0 660 500" role="group" aria-label="Skill map drawn as a transit map. Four lines, Attack, Detection, Network and Identity, meet at three interchange stations, one per project.">
-      <path class="ln l-a" pathLength="1" stroke="var(--amber)" d="M200,900 V320 L400,120 H1500"/>
-      <path class="ln l-r" pathLength="1" stroke="var(--red)" d="M30,90 H110 L200,180 V320 L260,380 H330"/>
-      <path class="ln l-b" pathLength="1" stroke="var(--blue)" d="M250,440 H310 L430,320 L480,270 V120 L530,70 H1500"/>
-      <path class="ln l-g" pathLength="1" stroke="var(--green)" d="M24,320 H530 L590,260 V190"/>
-      <g class="train l-a"><rect x="-21" y="-9" width="42" height="18" rx="9"/><path d="M-11,0H-5M-1,0H5M9,0H13"/><animateMotion dur="26s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyPoints="0;1;1;0;0" keyTimes="0;0.46;0.5;0.96;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" path="M200,900 V320 L400,120 H1500"/></g>
-      <g class="train l-r"><rect x="-21" y="-9" width="42" height="18" rx="9"/><path d="M-11,0H-5M-1,0H5M9,0H13"/><animateMotion dur="13s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyPoints="0;1;1;0;0" keyTimes="0;0.46;0.5;0.96;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" path="M30,90 H110 L200,180 V320 L260,380 H330"/></g>
-      <g class="train l-b"><rect x="-21" y="-9" width="42" height="18" rx="9"/><path d="M-11,0H-5M-1,0H5M9,0H13"/><animateMotion dur="22s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyPoints="0;1;1;0;0" keyTimes="0;0.46;0.5;0.96;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" path="M250,440 H310 L430,320 L480,270 V120 L530,70 H1500"/></g>
-      <g class="train l-g"><rect x="-21" y="-9" width="42" height="18" rx="9"/><path d="M-11,0H-5M-1,0H5M9,0H13"/><animateMotion dur="16s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyPoints="0;1;1;0;0" keyTimes="0;0.46;0.5;0.96;1" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1;0 0 1 1" path="M24,320 H530 L590,260 V190"/></g>
-      <g class="tg l-r"><rect x="24" y="52" width="66" height="24" rx="12" fill="var(--red)"/><text class="tag" x="57" y="69" text-anchor="middle">Attack</text></g>
-      <g class="tg l-g"><rect x="0" y="282" width="88" height="24" rx="12" fill="var(--green)"/><text class="tag" x="44" y="299" text-anchor="middle">Detection</text></g>
-      <g class="tg l-a"><rect x="160" y="474" width="80" height="24" rx="12" fill="var(--amber)"/><text class="tag" x="200" y="491" text-anchor="middle" style="fill:#111">Network</text></g>
-      <g class="tg l-b"><rect x="560" y="32" width="76" height="24" rx="12" fill="var(--blue)"/><text class="tag" x="598" y="49" text-anchor="middle">Identity</text></g>
-      <g class="s l-r" style="--d:0.70s"><circle class="st" cx="150" cy="130" r="8"/><text x="164" y="128">BloodHound</text></g>
-      <g class="s l-r" style="--d:0.76s"><circle class="st" cx="200" cy="230" r="8"/><text x="186" y="235" text-anchor="end">Kerberoasting</text></g>
-      <g class="s l-r" style="--d:0.82s"><circle class="st" cx="330" cy="380" r="8"/><text x="316" y="408" text-anchor="end">DCSync</text></g>
-      <g class="s l-g" style="--d:0.88s"><circle class="st" cx="110" cy="320" r="8"/><text x="110" y="350" text-anchor="middle">Sysmon</text></g>
-      <g class="s l-g" style="--d:0.94s"><circle class="st" cx="320" cy="320" r="8"/><text x="320" y="350" text-anchor="middle">Sigma</text></g>
-      <g class="s l-g" style="--d:1.00s"><circle class="st" cx="530" cy="320" r="8"/><text x="546" y="335">Splunk</text></g>
-      <g class="s l-g" style="--d:1.06s"><circle class="st" cx="590" cy="190" r="8"/><text x="604" y="195">Elastic</text></g>
-      <g class="s l-a" style="--d:1.12s"><circle class="st" cx="200" cy="420" r="8"/><text x="186" y="425" text-anchor="end">OPNsense</text></g>
-      <g class="s l-a" style="--d:1.18s"><circle class="st" cx="300" cy="220" r="8"/><text x="316" y="226">Suricata</text></g>
-      <g class="s l-a" style="--d:1.24s"><circle class="st" cx="630" cy="120" r="8"/><text x="630" y="150" text-anchor="end">Nginx PEP</text></g>
-      <g class="s l-b" style="--d:1.30s"><circle class="st" cx="250" cy="440" r="8"/><text x="264" y="470">Active Directory</text></g>
-      <g class="s l-b" style="--d:1.36s"><circle class="st" cx="480" cy="200" r="8"/><text x="494" y="205">Keycloak</text></g>
-      <g class="s l-b" style="--d:1.42s"><circle class="st" cx="630" cy="70" r="8"/><text x="630" y="100" text-anchor="end">OPA</text></g>
-      <a class="hub" href="#p-wazuh" aria-label="Home SOC Lab"><circle class="halo" cx="200" cy="320" r="17"/><circle class="ix" cx="200" cy="320" r="17"/><text class="x up" x="180" y="272" text-anchor="end">Wazuh</text><text class="x" x="180" y="291" text-anchor="end">SOC Lab</text></a>
-      <a class="hub" href="#p-mssp" aria-label="MSSP Detection Lab"><circle class="halo" cx="430" cy="320" r="17"/><circle class="ix" cx="430" cy="320" r="17"/><text class="x" x="440" y="367">MSSP Lab</text></a>
-      <a class="hub" href="#p-trustwatch" aria-label="TrustWatch"><circle class="halo" cx="480" cy="120" r="17"/><circle class="ix" cx="480" cy="120" r="17"/><text class="x" x="470" y="90" text-anchor="end">TrustWatch</text></a>
-    </svg>
-  </div>
-</header>
+<main>
+<div class="story" id="story"><section class="step" id="s1"><div class="txt"><h2><span class="en">The bay is my home lab</span><span class="vi">Vịnh này là lab của tôi</span></h2><p class="en">Seven virtual machines in four network zones, all built from scripts. The 54 houses are the 54 users of an Active Directory domain. Every gold spark is a log on its way to the lighthouse, Wazuh.</p><p class="vi">Bảy máy ảo trong bốn vùng mạng, tất cả dựng bằng script. 54 ngôi nhà là 54 người dùng của domain Active Directory. Mỗi đốm vàng là một dòng log đang bay về ngọn hải đăng: Wazuh.</p></div></section><section class="step" id="s2"><div class="txt"><h2><span class="en">An attacker leaves the rocks</span><span class="vi">Kẻ tấn công rời ghềnh đá</span></h2><p class="en">I play both sides. From Kali I scan the network, then ask the domain controller which names exist. It answers without a password.</p><p class="vi">Tôi đóng cả hai vai. Từ Kali, tôi quét mạng rồi hỏi domain controller xem những tên nào có thật. Nó trả lời mà không cần mật khẩu.</p><ul class="tech"><li><span><span class="en">Network scan</span><span class="vi">Quét mạng</span><small>T1046</small></span><b class="en ok">Caught</b><b class="vi ok">Bắt được</b></li><li><span><span class="en">User enumeration</span><span class="vi">Dò tên người dùng</span><small>T1589.002</small></span><b class="en gap">Missed</b><b class="vi gap">Bỏ sót</b></li></ul></div></section><section class="step" id="s3"><div class="txt"><h2><span class="en">468 failed logins in eight seconds</span><span class="vi">468 lần đăng nhập sai trong tám giây</span></h2><p class="en">Eight common passwords against 59 names, and one contractor never changed theirs. From that account I map the whole domain and crack a service password in 31 seconds.</p><p class="vi">Tám mật khẩu phổ biến thử trên 59 cái tên, và một tài khoản thời vụ chưa từng đổi mật khẩu. Từ đó tôi vẽ được toàn bộ domain và bẻ khóa một tài khoản dịch vụ trong 31 giây.</p><ul class="tech"><li><span>AS-REP roasting<small>T1558.004</small></span><b class="en gap">Missed</b><b class="vi gap">Bỏ sót</b></li><li><span>Password spraying<small>T1110.003</small></span><b class="en ok">Caught</b><b class="vi ok">Bắt được</b></li><li><span>LDAP + BloodHound<small>T1087.002</small></span><b class="en part">Partly</b><b class="vi part">Một phần</b></li><li><span>Kerberoasting<small>T1558.003</small></span><b class="en gap">Missed</b><b class="vi gap">Bỏ sót</b></li></ul></div></section><section class="step" id="s4"><div class="txt"><h2><span class="en">Then the lighthouse went dark</span><span class="vi">Rồi ngọn hải đăng tắt</span></h2><p class="en">20,000 password guesses flooded the log agent. About 95,000 events never arrived, among them Defender blocking a backdoor account. Meanwhile, with an admin password planted to simulate phishing, DCSync took the keys to the domain.</p><p class="vi">20.000 lần dò mật khẩu làm nghẽn agent gửi log. Khoảng 95.000 event không bao giờ tới nơi, trong đó có cảnh báo Defender chặn một tài khoản cửa hậu. Cùng lúc đó, với mật khẩu admin đặt sẵn để giả lập phishing, DCSync lấy trọn chìa khóa của domain.</p><ul class="tech"><li><span><span class="en">Admin password guessing</span><span class="vi">Dò mật khẩu admin</span><small>T1110.001</small></span><b class="en ok">Caught</b><b class="vi ok">Bắt được</b></li><li><span>DCSync<small>T1003.006</small></span><b class="en gap">Missed</b><b class="vi gap">Bỏ sót</b></li><li><span><span class="en">Remote execution on DC</span><span class="vi">Thực thi từ xa trên DC</span><small>T1569.002</small></span><b class="en part">Partly</b><b class="vi part">Một phần</b></li><li><span><span class="en">Lateral movement</span><span class="vi">Di chuyển ngang</span><small>T1021.002</small></span><b class="en part">Partly</b><b class="vi part">Một phần</b></li></ul></div></section><section class="step" id="s5"><div class="txt"><h2><span class="en">So I rebuilt the light</span><span class="vi">Nên tôi dựng lại ngọn đèn</span></h2><p class="en">I measured what the agent can really carry and fixed the log loss. Then I wrote 57 Wazuh rules, checked by 93 test cases. All ten techniques now have an alert rule.</p><p class="vi">Tôi đo xem agent thực sự tải được bao nhiêu và sửa lỗi mất log. Sau đó tôi viết 57 luật Wazuh, kiểm tra bằng 93 ca kiểm thử. Cả mười kỹ thuật giờ đều có luật cảnh báo.</p><ol class="now"><li><span><span class="en">Network scan</span><span class="vi">Quét mạng</span></span><b>L10</b></li><li><span><span class="en">User enumeration</span><span class="vi">Dò tên người dùng</span></span><b>L12</b></li><li><span>AS-REP roasting</span><b>L12</b></li><li><span>Password spraying</span><b>L13</b></li><li><span>LDAP + BloodHound</span><b>L12</b></li><li><span>Kerberoasting</span><b>L12</b></li><li><span><span class="en">Admin password guessing</span><span class="vi">Dò mật khẩu admin</span></span><b>L10</b></li><li><span>DCSync</span><b>L14</b></li><li><span><span class="en">Remote execution on DC</span><span class="vi">Thực thi từ xa trên DC</span></span><b>L13</b></li><li><span><span class="en">Lateral movement</span><span class="vi">Di chuyển ngang</span></span><b>L13</b></li></ol><p class="en hint">Number: Wazuh alert level. 10 and up opens a case automatically.</p><p class="vi hint">Con số là mức cảnh báo Wazuh. Từ 10 trở lên sẽ tự động mở case.</p></div></section></div>
 
-<section class="band figs" aria-label="Key figures">
-  <div class="wrap">
-    <div class="fig" style="--c:var(--green)"><strong data-n="57">57</strong><span class="en">custom Wazuh rules, checked by a 93-case test harness</span><span class="vi">luật Wazuh tự viết, kiểm tra bằng bộ 93 ca kiểm thử</span></div>
-    <div class="fig" style="--c:var(--red)"><strong data-n="4" data-u="/4">4/4</strong><span class="en">detection gaps closed after default rules missed 4 of 10 AD attack techniques</span><span class="vi">lỗ hổng phát hiện đã được lấp, sau khi luật mặc định bỏ sót 4/10 kỹ thuật tấn công AD</span></div>
-    <div class="fig" style="--c:var(--blue)"><strong data-n="19">19</strong><span class="en">Sigma rules tested in CI and deployed to both Elastic and Splunk</span><span class="vi">luật Sigma kiểm thử tự động qua CI, triển khai lên cả Elastic và Splunk</span></div>
-    <div class="fig" style="--c:var(--amber)"><strong data-n="90" data-u="%">90%</strong><span class="en">of attack runs stopped by my thesis prototype, vs 20% for login-time MFA</span><span class="vi">lượt tấn công bị chặn bởi prototype khóa luận, so với 20% khi chỉ có MFA lúc đăng nhập</span></div>
-  </div>
-</section>
+<div id="work">
+<section class="band sea" id="p-wazuh"><div class="wrap">
+<div class="head"><h2>Home SOC lab</h2><p class="en lead">Everything in that story is documented: the commands, the logs, the fixes that failed and the ones that held.</p><p class="vi lead">Mọi thứ trong câu chuyện trên đều được ghi lại: câu lệnh, log, cách sửa thất bại và cách sửa thành công.</p></div>
+<figure class="screen"><div class="tabs" role="tablist" aria-label="Screenshots"><button type="button" role="tab" aria-selected="true" data-i="wazuh-ui-wazuh-alerts" data-en="Custom rules firing at level 10 and above, 14 days" data-vi="Luật tự viết kích hoạt từ mức 10 trở lên, trong 14 ngày"><span class="en">Alerts</span><span class="vi">Cảnh báo</span></button><button type="button" role="tab" aria-selected="false" data-i="wazuh-ui-wazuh-mitre" data-en="The same alerts mapped to MITRE ATT&amp;CK" data-vi="Các cảnh báo được ánh xạ theo MITRE ATT&amp;CK">ATT&amp;CK</button><button type="button" role="tab" aria-selected="false" data-i="wazuh-ui-iris-case" data-en="A case opened by the SOAR workflow, enriched, then closed as a false positive and tuned" data-vi="Case do quy trình SOAR tự mở, làm giàu thông tin, rồi được đóng là cảnh báo giả và tinh chỉnh luật">Case</button><button type="button" role="tab" aria-selected="false" data-i="wazuh-ui-suricata" data-en="Suricata on the firewall, with my own signatures" data-vi="Suricata trên firewall, có signature tự viết"><span class="en">Network IDS</span><span class="vi">IDS mạng</span></button></div>
+<img id="shot" src="assets/img/wazuh-ui-wazuh-alerts.png" alt="Wazuh alerts from custom rules" width="1600" height="900" loading="lazy">
+<figcaption id="cap"><span class="en">Custom rules firing at level 10 and above, 14 days</span><span class="vi">Luật tự viết kích hoạt từ mức 10 trở lên, trong 14 ngày</span></figcaption></figure>
+<div class="three">
+<div><h3><span class="en">Finding the lost logs</span><span class="vi">Tìm ra log bị mất</span></h3><p class="en">The Windows agent tops out at 50 to 65 events a second whatever its settings say. One fix was rejected and rolled back; the other was verified end to end.</p><p class="vi">Agent Windows chỉ tải được 50 đến 65 event mỗi giây, bất kể cấu hình. Một cách sửa thất bại phải rollback, cách còn lại được kiểm chứng từ đầu đến cuối.</p><a href="https://github.com/hmm0214/wazuh-soc-lab/blob/main/reports/case-study-agent-log-loss.md"><span class="en">Read the case study</span><span class="vi">Đọc case study</span></a></div>
+<div><h3><span class="en">A full incident, written up</span><span class="vi">Một sự cố trọn vẹn</span></h3><p class="en">From first foothold to DCSync, with an incident report, an IR playbook, four threat hunts and a memory forensics case.</p><p class="vi">Từ chỗ đứng đầu tiên đến DCSync, kèm báo cáo sự cố, playbook IR, bốn cuộc threat hunt và một ca điều tra bộ nhớ.</p><a href="https://github.com/hmm0214/wazuh-soc-lab/blob/main/reports/incidents/IR-20261215-01.md"><span class="en">Read the incident report</span><span class="vi">Đọc báo cáo sự cố</span></a></div>
+<div><h3><span class="en">The same watch on AWS</span><span class="vi">Canh gác cả trên AWS</span></h3><p class="en">CloudTrail to S3 to Wazuh on a real account. Five custom rules fired, and the run exposed two silent failures, both fixed.</p><p class="vi">CloudTrail qua S3 về Wazuh trên tài khoản thật. Năm luật tự viết đã kích hoạt và lộ ra hai lỗi âm thầm, cả hai đã sửa.</p><a href="https://github.com/hmm0214/wazuh-soc-lab"><span class="en">Open the repository</span><span class="vi">Mở repository</span></a></div>
+</div></div></section>
 
-<main id="projects" class="band">
-  <div class="wrap">
-    <p class="kicker"><span class="en">Projects</span><span class="vi">Dự án</span></p>
-    <h2 class="en">Three projects, each built, attacked and measured</h2>
-    <h2 class="vi">Ba dự án: tự dựng, tự tấn công, tự đo lường</h2>
-    <p class="intro en">Built from scripts, attacked with real tools, and documented in public repositories, including what still does not work.</p>
-    <p class="intro vi">Dựng bằng script, tấn công bằng công cụ thật và ghi lại trong repo công khai, kể cả những gì chưa làm được.</p>
+<section class="band ochre" id="p-mssp"><div class="wrap two">
+<div><h2><span class="en">MSSP detection lab</span><span class="vi">Lab phát hiện cho MSSP</span></h2><p class="en lead">One SOC watching two customers. Each detection is written once in Sigma, tested, then deployed to both Elastic and Splunk: 19 rules so far.</p><p class="vi lead">Một SOC trông coi hai khách hàng. Mỗi luật viết một lần bằng Sigma, qua kiểm thử, rồi triển khai lên cả Elastic lẫn Splunk: hiện có 19 luật.</p>
+<ol class="pipe"><li>Sigma</li><li><span class="en">Lint</span><span class="vi">Kiểm tra cú pháp</span></li><li><span class="en">Unit test</span><span class="vi">Kiểm thử</span></li><li>ES|QL + SPL</li><li><span class="en">Deploy</span><span class="vi">Triển khai</span></li></ol>
+<p class="en">A bug I found and fixed: Sigma ignores upper and lower case, ES|QL does not. A rule passed every offline test and still missed the attack in Elastic. The build now handles case for every rule.</p><p class="vi">Một lỗi tôi đã tìm ra và sửa: Sigma không phân biệt hoa thường, còn ES|QL thì có. Một luật qua hết kiểm thử offline mà vẫn bỏ sót tấn công trên Elastic. Giờ bước build tự xử lý hoa thường cho mọi luật.</p>
+<p class="en hint">In progress. Next: threat intelligence with MISP, then a two-customer incident.</p><p class="vi hint">Đang thực hiện. Tiếp theo: threat intelligence với MISP, rồi một sự cố trên cả hai khách hàng.</p>
+<div class="more"><a href="https://github.com/hmm0214/mssp-detection-lab"><span class="en">Open the repository</span><span class="vi">Mở repository</span></a><a href="https://github.com/hmm0214/mssp-detection-lab/tree/main/detections/sigma"><span class="en">All Sigma rules</span><span class="vi">Các luật Sigma</span></a></div></div>
+<div class="try"><h3><span class="en">Try to get past my rule</span><span class="vi">Thử qua mặt luật của tôi</span></h3><p class="en">This is the real pattern from the encoded PowerShell rule, running in your browser. Edit the command.</p><p class="vi">Đây là mẫu thật trong luật bắt PowerShell mã hóa, chạy ngay trên trình duyệt. Bạn sửa lệnh thử xem.</p>
+<label for="cmd"><span class="en">Command line</span><span class="vi">Dòng lệnh</span></label><textarea id="cmd" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off">powershell.exe -NoP -W Hidden -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQA</textarea>
+<div class="picks" id="picks"></div>
+<div class="verdict" id="verdict" aria-live="polite" data-hit="1"><strong><span class="en">Alert, high</span><span class="vi">Cảnh báo, mức cao</span></strong><span></span></div>
+<pre id="mark" aria-hidden="true"></pre></div>
+</div></section>
 
-    <!-- Project 1 -->
-    <article class="proj" id="p-wazuh" style="--c:var(--green)">
-      <span class="stop"></span>
-      <header>
-        <h3>Home SOC Lab</h3>
-        <span class="pill">Wazuh · Active Directory · Suricata</span>
-      </header>
-      <p class="tagline en">A small company network, monitored end to end and attacked from inside.</p>
-      <p class="tagline vi">Một mạng doanh nghiệp nhỏ, được giám sát đầu cuối và bị tấn công từ bên trong.</p>
-      <section class="chain" id="chain" data-on="0" aria-labelledby="chain-t">
-        <div class="top">
-          <div><h4 id="chain-t"><span class="en">10 attacks, from first scan to domain admin</span><span class="vi">10 đòn tấn công, từ lần quét đầu tiên tới quyền domain admin</span></h4>
-          <p class="sum" aria-live="polite"><span class="s0"><span class="en"><b>3</b> alerted · <b>3</b> partial · <b>4</b> missed</span><span class="vi"><b>3</b> có cảnh báo · <b>3</b> một phần · <b>4</b> bỏ sót</span></span><span class="s1"><span class="en"><b>10 of 10</b> covered by an alert rule</span><span class="vi"><b>10/10</b> đã có luật cảnh báo</span></span></p></div>
-          <div class="seg" role="group"><button type="button" id="ch-0" aria-pressed="true"><span class="en">Default rules</span><span class="vi">Luật mặc định</span></button><button type="button" id="ch-1" aria-pressed="false"><span class="en">With my rules</span><span class="vi">Có luật của tôi</span></button></div>
-        </div>
-        <ol id="chain-l"></ol>
-      </section>
-      <div class="cols">
-        <div>
-          <p class="en">Seven VMs in four zones behind an OPNsense firewall, with an Active Directory domain of 54 users, all built unattended from scripts. Wazuh, Suricata and Velociraptor collect the telemetry; alerts at level 10 and above go through Shuffle, get AbuseIPDB and VirusTotal enrichment and become DFIR-IRIS cases.</p>
-          <p class="vi">Bảy máy ảo trong bốn vùng mạng sau firewall OPNsense, có domain Active Directory với 54 người dùng, tất cả được dựng tự động bằng script. Wazuh, Suricata và Velociraptor thu thập telemetry; cảnh báo từ mức 10 trở lên đi qua Shuffle, được làm giàu bằng AbuseIPDB và VirusTotal rồi thành case trên DFIR-IRIS.</p>
-          <p class="h4 en">What I found</p><p class="h4 vi">Những gì tôi phát hiện</p>
-          <ul class="found">
-            <li class="en"><b>Quiet credential attacks went unseen.</b> Default rules missed AS-REP roasting, Kerberoasting and DCSync, and a stock level-0 rule silently shadowed every event 4769. I wrote custom rules, tested them by event injection and re-ran the live attacks.</li>
-            <li class="vi"><b>Tấn công đánh cắp thông tin đăng nhập lặng lẽ không bị phát hiện.</b> Luật mặc định bỏ sót AS-REP roasting, Kerberoasting và DCSync, và một luật level 0 có sẵn đã che mất mọi event 4769. Tôi viết luật riêng, kiểm thử bằng cách bơm event và chạy lại tấn công thật.</li>
-            <li class="en"><b>The SIEM was losing logs under attack.</b> The domain controller's agent dropped about 95,000 events, including a Defender block. I measured the real ceiling (≈50–65 EPS), rolled back one fix that failed and verified the other end to end.</li>
-            <li class="vi"><b>SIEM mất log ngay khi bị tấn công.</b> Agent trên domain controller đã bỏ khoảng 95.000 event, trong đó có cả cảnh báo chặn của Defender. Tôi đo giới hạn thực tế (≈50–65 EPS), rollback một cách sửa thất bại và kiểm chứng cách còn lại từ đầu đến cuối.</li>
-            <li class="en"><b>Cloud too.</b> An AWS CloudTrail → S3 → Wazuh pipeline on a real account fired 5 custom rules and exposed two silent failures, both fixed.</li>
-            <li class="vi"><b>Cả trên cloud.</b> Pipeline AWS CloudTrail → S3 → Wazuh trên tài khoản thật đã kích hoạt 5 luật tự viết và lộ ra hai lỗi âm thầm, cả hai đã được sửa.</li>
-            <li class="en"><b>Full incident lifecycle.</b> A purple-team capstone from foothold to DCSync, with an incident report, IR playbook, four threat hunts and a Volatility 3 memory case.</li>
-            <li class="vi"><b>Trọn vòng đời sự cố.</b> Bài capstone purple-team từ chỗ đứng ban đầu tới DCSync, kèm báo cáo sự cố, playbook IR, bốn cuộc threat hunt và một ca điều tra bộ nhớ bằng Volatility 3.</li>
-          </ul>
-        </div>
-        <figure>
-          <a href="assets/img/wazuh-architecture.svg" class="shot"><img src="assets/img/wazuh-architecture.svg" alt="Lab architecture: OPNsense firewall with Suricata, ATTACK, CORP, DMZ and SOC zones, Wazuh SIEM and Shuffle with DFIR-IRIS" width="1000" height="650"></a>
-          <figcaption class="en">Architecture: 4 zones, least-privilege rules between them, every log flowing to Wazuh.</figcaption>
-          <figcaption class="vi">Kiến trúc: 4 vùng mạng, luật tối thiểu quyền giữa các vùng, mọi log đổ về Wazuh.</figcaption>
-          <div class="gallery">
-            <a href="assets/img/wazuh-ui-wazuh-mitre.png"><img src="assets/img/wazuh-ui-wazuh-mitre.png" alt="Wazuh MITRE ATT&CK dashboard over 14 days" loading="lazy" width="1600" height="900"></a>
-            <a href="assets/img/wazuh-ui-iris-case.png"><img src="assets/img/wazuh-ui-iris-case.png" alt="DFIR-IRIS case with enrichment" loading="lazy" width="1600" height="900"></a>
-            <a href="assets/img/wazuh-ui-suricata.png"><img src="assets/img/wazuh-ui-suricata.png" alt="Suricata alerts on OPNsense with custom signatures" loading="lazy" width="1600" height="900"></a>
-          </div>
-        </figure>
-      </div>
-      <ul class="chips">
-        <li>Wazuh 4.14</li><li>Sysmon</li><li>Suricata 8</li><li>OPNsense</li><li>Active Directory</li><li>Shuffle SOAR</li><li>DFIR-IRIS</li><li>Velociraptor</li><li>Volatility 3</li><li>AWS CloudTrail</li><li>Impacket · NetExec</li><li>Python · PowerShell</li>
-      </ul>
-      <div class="more">
-        <a href="https://github.com/hmm0214/wazuh-soc-lab"><span class="en">Repository</span><span class="vi">Repository</span> →</a>
-        <a href="https://github.com/hmm0214/wazuh-soc-lab/blob/main/reports/attack-matrix.md"><span class="en">Attack matrix</span><span class="vi">Ma trận tấn công</span></a>
-        <a href="https://github.com/hmm0214/wazuh-soc-lab/blob/main/reports/incidents/IR-20261215-01.md"><span class="en">Incident report</span><span class="vi">Báo cáo sự cố</span></a>
-        <a href="https://github.com/hmm0214/wazuh-soc-lab/blob/main/reports/case-study-agent-log-loss.md"><span class="en">Log-loss case study</span><span class="vi">Case study mất log</span></a>
-      </div>
-    </article>
+<section class="band brick" id="p-trust"><div class="wrap">
+<div class="head"><h2>TrustWatch</h2><p class="en lead">My graduation thesis: a Zero Trust gateway that keeps checking after you log in. Here a session token is stolen and used from another network.</p><p class="vi lead">Khóa luận tốt nghiệp: gateway Zero Trust vẫn tiếp tục kiểm tra sau khi bạn đăng nhập. Ở đây, một token phiên bị đánh cắp và dùng từ mạng khác.</p></div>
+<div class="replay"><div class="dial"><output id="risk">100</output><strong id="dec">REVOKE</strong><p id="why"></p><button class="btn" type="button" id="again"><span class="en">Replay</span><span class="vi">Phát lại</span></button></div>
+<div class="plot"><svg id="plot" role="img" aria-label="Risk score of the session: 22 at 19:18:42, 58 at 19:18:52, 100 at 19:18:54"></svg></div></div>
+<div class="score"><div><strong>90%</strong><p class="en">of attack runs stopped with continuous checks (45 of 50)</p><p class="vi">lượt tấn công bị chặn khi đánh giá liên tục (45/50)</p></div><div class="low"><strong>20%</strong><p class="en">with MFA at login only (10 of 50)</p><p class="vi">khi chỉ có MFA lúc đăng nhập (10/50)</p></div><div class="low"><strong>0</strong><p class="en">of 50 legitimate sessions disrupted</p><p class="vi">trong 50 phiên hợp lệ bị gián đoạn</p></div></div>
+<div class="foot"><p class="en">Eleven services: Nginx, OPA, Keycloak, FastAPI, Redis, PostgreSQL. The chart joins three recorded scores. Preliminary results; the official runs are in January 2027. Slow data theft from the user’s own device still goes undetected.</p><p class="vi">Mười một dịch vụ: Nginx, OPA, Keycloak, FastAPI, Redis, PostgreSQL. Biểu đồ nối ba điểm đã ghi lại. Đây là kết quả sơ bộ, đợt chạy chính thức vào tháng 1/2027. Rò rỉ dữ liệu chậm từ chính máy người dùng vẫn chưa phát hiện được.</p>
+<div class="more"><a href="https://github.com/hmm0214/trustwatch"><span class="en">Open the repository</span><span class="vi">Mở repository</span></a><a href="https://github.com/hmm0214/trustwatch/tree/master/experiments/results"><span class="en">Experiment reports</span><span class="vi">Báo cáo thực nghiệm</span></a></div></div>
+</div></section>
+</div>
 
-    <!-- Project 2 -->
-    <article class="proj" id="p-mssp" style="--c:var(--blue)">
-      <span class="stop"></span>
-      <header>
-        <h3>MSSP Detection Lab</h3>
-        <span class="pill">Elastic · Splunk · Detection-as-Code</span>
-        <span class="pill ghost"><span class="en">In progress</span><span class="vi">Đang thực hiện</span></span>
-      </header>
-      <p class="tagline en">One SOC, two customers, and detections managed like code.</p>
-      <p class="tagline vi">Một SOC, hai khách hàng, và luật phát hiện được quản lý như mã nguồn.</p>
-      <div class="cols">
-        <div>
-          <p class="en">A managed security service provider in miniature: two fictional tenants (a retail Active Directory network and a logistics web stack) with Elastic Defend EDR on every endpoint. Elastic Security and Splunk Enterprise run the same rules, isolated per customer through Kibana Spaces and Splunk indexes.</p>
-          <p class="vi">Một nhà cung cấp dịch vụ bảo mật (MSSP) thu nhỏ: hai khách hàng giả lập (mạng Active Directory của chuỗi bán lẻ và hệ thống web của công ty logistics), EDR Elastic Defend trên mọi endpoint. Elastic Security và Splunk Enterprise chạy cùng bộ luật, tách biệt theo từng khách hàng bằng Kibana Spaces và Splunk index.</p>
-          <p class="h4 en">Bugs I found and fixed</p><p class="h4 vi">Những lỗi tôi tìm ra và đã sửa</p>
-          <ul class="found">
-            <li class="en"><b>Case sensitivity.</b> Sigma matches case-insensitively, ES|QL does not: a rule for <code>-enco</code> silently missed <code>-EncodedCommand</code> in Elastic while offline tests passed. The build now lowercases every comparison, covered by self-tests.</li>
-            <li class="vi"><b>Phân biệt hoa thường.</b> Sigma so khớp không phân biệt hoa thường, ES|QL thì có: luật bắt <code>-enco</code> âm thầm bỏ sót <code>-EncodedCommand</code> trên Elastic dù test offline vẫn qua. Bước build giờ chuyển mọi phép so sánh về chữ thường, có self-test đi kèm.</li>
-            <li class="en"><b>Field mappings vs real data.</b> The stock ECS pipeline maps Kerberos <code>ServiceName</code> to the wrong field for event 4769; lab-specific pySigma pipelines fix it and add tenant scoping.</li>
-            <li class="vi"><b>Ánh xạ trường lệch dữ liệu thật.</b> Pipeline ECS mặc định ánh xạ <code>ServiceName</code> của Kerberos sai trường với event 4769; pipeline pySigma riêng của lab sửa lỗi này và thêm phân vùng theo khách hàng.</li>
-            <li class="en"><b>AI triage with a human in the loop.</b> A local LLM drafts verdicts as schema-checked JSON checked against the alert, and never acts on its own. Built and unit-tested; the accuracy evaluation is still to come.</li>
-            <li class="vi"><b>AI hỗ trợ triage, con người quyết định.</b> LLM chạy local soạn nhận định dạng JSON theo schema, đối chiếu với chính cảnh báo và không bao giờ tự hành động. Đã viết xong và có unit test; phần đánh giá độ chính xác chưa làm.</li>
-          </ul>
-        </div>
-        <div>
-          <p class="h4 en">Detection-as-Code pipeline</p><p class="h4 vi">Pipeline Detection-as-Code</p>
-          <ol class="route flow">
-            <li>Sigma rule<small class="en">+ positive and negative samples</small><small class="vi">+ mẫu dương và âm</small></li>
-            <li>Lint<small>sigma check, metadata</small></li>
-            <li>Unit tests<small class="en">SQLite replay</small><small class="vi">phát lại trên SQLite</small></li>
-            <li>Convert<small>ES|QL · SPL</small></li>
-            <li>Deploy<small>Elastic + Splunk</small></li>
-          </ol>
-          <p class="note en">CI fails if a rule has no samples or matches a negative one. An ATT&amp;CK coverage layer is generated on every commit.</p>
-          <p class="note vi">CI báo lỗi nếu một luật không có mẫu hoặc khớp nhầm mẫu âm. Mỗi commit đều sinh lại lớp phủ ATT&amp;CK.</p>
-          <p class="h4 en" style="margin-top:30px">Roadmap</p><p class="h4 vi" style="margin-top:30px">Lộ trình</p>
-          <ol class="route">
-            <li class="en">Network + tenants<small>done</small></li><li class="vi">Mạng + khách hàng<small>xong</small></li>
-            <li class="en">Elastic + EDR<small>done</small></li><li class="vi">Elastic + EDR<small>xong</small></li>
-            <li class="en">Splunk<small>done</small></li><li class="vi">Splunk<small>xong</small></li>
-            <li class="todo en">Threat intel<small>MISP, next</small></li><li class="todo vi">Threat intel<small>MISP, tiếp theo</small></li>
-            <li class="todo en">Capstone<small>multi-tenant incident</small></li><li class="todo vi">Capstone<small>sự cố đa khách hàng</small></li>
-          </ol>
-        </div>
-      </div>
-      <ul class="chips">
-        <li>Elastic Security 9</li><li>Elastic Defend</li><li>Splunk Enterprise</li><li>Sigma · pySigma</li><li>ES|QL · SPL</li><li>GitHub Actions</li><li>MITRE ATT&amp;CK</li><li>Ollama</li><li>NIST SP 800-61</li>
-      </ul>
-      <div class="more">
-        <a href="https://github.com/hmm0214/mssp-detection-lab"><span class="en">Repository</span><span class="vi">Repository</span> →</a>
-        <a href="https://github.com/hmm0214/mssp-detection-lab/tree/main/detections/sigma"><span class="en">Sigma rules</span><span class="vi">Luật Sigma</span></a>
-        <a href="https://github.com/hmm0214/mssp-detection-lab/tree/main/playbooks"><span class="en">IR playbooks</span><span class="vi">Playbook IR</span></a>
-      </div>
-    </article>
-
-    <!-- Project 3 -->
-    <article class="proj" id="p-trustwatch" style="--c:var(--amber)">
-      <span class="stop"></span>
-      <header>
-        <h3>TrustWatch</h3>
-        <span class="pill dark"><span class="en">Graduation thesis</span><span class="vi">Khóa luận tốt nghiệp</span></span>
-      </header>
-      <p class="tagline en">Zero Trust access that re-checks every session, not just the login.</p>
-      <p class="tagline vi">Truy cập Zero Trust đánh giá lại từng phiên làm việc, không chỉ lúc đăng nhập.</p>
-      <section class="replay" id="replay" aria-labelledby="rp-t">
-        <div class="top">
-          <div><h4 id="rp-t"><span class="en">A stolen token: challenged on first use, dead two seconds later</span><span class="vi">Token bị đánh cắp: bị thách thức ngay lần đầu, bị hủy hai giây sau</span></h4>
-          <p class="sum"><span class="en">Replay of a recorded run on the live system (scenario A3).</span><span class="vi">Phát lại một lượt chạy đã ghi trên hệ thống thật (kịch bản A3).</span></p></div>
-          <button class="btn solid" type="button" id="rp-go"><span class="en">Replay</span><span class="vi">Phát lại</span></button>
-        </div>
-        <div class="read"><strong id="rp-d" class="dec d-REVOKE">REVOKE</strong><span><span class="en">Effective risk</span><span class="vi">Rủi ro hiệu dụng</span> <b id="rp-v">100</b>/100</span></div>
-        <div class="meter" aria-hidden="true"><div class="bands"><i class="d-ALLOW" style="flex:30">ALLOW</i><i class="d-MONITOR" style="flex:20">MONITOR</i><i class="d-STEP-UP" style="flex:20">STEP-UP MFA</i><i class="d-RESTRICT" style="flex:15">RESTRICT</i><i class="d-REVOKE" style="flex:15">REVOKE</i></div><div class="pin" id="rp-p" style="left:100%"></div></div>
-        <ol id="rp-l">
-          <li data-v="22" data-d="ALLOW"><time>19:18:42</time><span class="who"><span class="en">Owner</span><span class="vi">Chủ phiên</span><small>10.10.0.100</small></span><b class="dec d-ALLOW">ALLOW</b><span class="why"><span class="en">Normal work from a verified laptop.</span><span class="vi">Làm việc bình thường từ laptop đã xác minh.</span></span></li>
-          <li data-v="58" data-d="STEP-UP"><time>19:18:52</time><span class="who bad"><span class="en">Attacker</span><span class="vi">Kẻ tấn công</span><small>192.168.50.100</small></span><b class="dec d-STEP-UP">STEP-UP</b><span class="why"><span class="en">Same token, new network, device proof fails: MFA demanded.</span><span class="vi">Cùng token nhưng khác mạng, bằng chứng thiết bị sai: yêu cầu MFA.</span></span></li>
-          <li data-v="100" data-d="REVOKE"><time>19:18:54</time><span class="who"><span class="en">Owner</span><span class="vi">Chủ phiên</span><small>10.10.0.100</small></span><b class="dec d-REVOKE">REVOKE</b><span class="why"><span class="en">One token in use from two places: replay confirmed, session killed.</span><span class="vi">Một token dùng ở hai nơi cùng lúc: xác nhận replay, hủy phiên.</span></span></li>
-          <li data-v="100" data-d="REVOKE"><time>19:18:56</time><span class="who bad"><span class="en">Attacker</span><span class="vi">Kẻ tấn công</span><small>192.168.50.100</small></span><b class="dec d-REVOKE">REVOKE</b><span class="why"><span class="en">The attacker tries again and gets HTTP 401.</span><span class="vi">Kẻ tấn công thử lại và nhận HTTP 401.</span></span></li>
-        </ol>
-      </section>
-      <div class="cols">
-        <div>
-          <p class="en">An 11-service prototype mapped to NIST SP 800-207. An Nginx gateway enforces every request; a risk engine scores identity, device, session, network and time signals; OPA decides; Keycloak asks for step-up MFA; a session controller restricts or revokes access mid-session. 21 attack and benign scenarios run against both a simulator and the live system.</p>
-          <p class="vi">Prototype gồm 11 dịch vụ, ánh xạ theo NIST SP 800-207. Gateway Nginx kiểm soát từng request; risk engine chấm điểm tín hiệu danh tính, thiết bị, phiên, mạng và thời gian; OPA ra quyết định; Keycloak yêu cầu MFA bổ sung; session controller hạn chế hoặc thu hồi quyền ngay giữa phiên. 21 kịch bản tấn công và hợp lệ được chạy trên cả bộ mô phỏng lẫn hệ thống thật.</p>
-          <p class="note en" style="margin-top:8px">Each decision lists the rules that produced it, so it can be explained to an analyst.</p>
-          <p class="note vi" style="margin-top:8px">Mỗi quyết định đều kèm danh sách luật tạo ra nó, nên analyst có thể giải thích được.</p>
-          <figure style="margin-top:26px">
-            <a class="shot" href="assets/img/trustwatch-session-timeline.png"><img src="assets/img/trustwatch-session-timeline.png" alt="Grafana session timeline of a replayed token: allowed, then step-up, then revoked" loading="lazy" width="2850" height="1620"></a>
-            <figcaption class="en">A stolen token replayed from another network: challenged on the first request, revoked once used from two places at once.</figcaption>
-            <figcaption class="vi">Token bị đánh cắp và dùng lại từ mạng khác: bị thách thức ngay request đầu, bị thu hồi khi dùng đồng thời ở hai nơi.</figcaption>
-          </figure>
-        </div>
-        <div class="bars">
-          <div class="bar">
-            <p class="q en">Attack runs stopped at the gateway (live system)</p><p class="q vi">Lượt tấn công bị chặn tại gateway (hệ thống thật)</p>
-            <div class="row"><span class="en">Continuous evaluation</span><span class="vi">Đánh giá liên tục</span><div class="t"><i class="hi" style="width:90%">90%</i></div></div>
-            <div class="row"><span class="en">MFA at login only</span><span class="vi">Chỉ MFA khi đăng nhập</span><div class="t"><i style="width:20%">20%</i></div></div>
-            <small class="en">45/50 vs 10/50 runs, McNemar p = 5.8·10⁻¹¹, with 0/50 legitimate sessions disrupted.</small>
-            <small class="vi">45/50 so với 10/50 lượt, McNemar p = 5,8·10⁻¹¹, không phiên hợp lệ nào bị gián đoạn (0/50).</small>
-          </div>
-          <div class="bar">
-            <p class="q en">MFA prompts per 100 sessions, same 90% protection</p><p class="q vi">Số lần hỏi MFA trên 100 phiên, cùng mức bảo vệ 90%</p>
-            <div class="row"><span class="en">Risk-based step-up</span><span class="vi">MFA theo rủi ro</span><div class="t"><i class="hi" style="width:23.6%">26</i></div></div>
-            <div class="row"><span class="en">MFA at every login</span><span class="vi">MFA mọi lần đăng nhập</span><div class="t"><i style="width:100%">110</i></div></div>
-          </div>
-          <div class="bar">
-            <p class="q en">p95 latency at 60 requests/s</p><p class="q vi">Độ trễ p95 ở 60 request/giây</p>
-            <div class="row"><span class="en">Hybrid strategy S5</span><span class="vi">Chiến lược lai S5</span><div class="t"><i class="hi" style="width:61.5%">16.3 ms</i></div></div>
-            <div class="row"><span class="en">Every request</span><span class="vi">Mọi request</span><div class="t"><i style="width:100%">26.5 ms</i></div></div>
-            <small class="en">S5 also ran 83% fewer risk evaluations with 40% less CPU.</small>
-            <small class="vi">S5 cũng giảm 83% số lần đánh giá rủi ro và dùng ít hơn 40% CPU.</small>
-          </div>
-          <p class="note en">Preliminary results; the statistical protocol will be frozen before the official runs in January 2027. Known limits are reported, not hidden: low-and-slow exfiltration from the user's own device goes undetected.</p>
-          <p class="note vi">Kết quả sơ bộ; giao thức thống kê sẽ được chốt trước đợt chạy chính thức vào tháng 1/2027. Hạn chế được công khai thay vì giấu đi: rò rỉ dữ liệu chậm từ chính thiết bị của người dùng vẫn chưa phát hiện được.</p>
-        </div>
-      </div>
-      <ul class="chips">
-        <li>Python · FastAPI</li><li>OPA · Rego</li><li>Keycloak · OIDC</li><li>Nginx</li><li>Redis</li><li>PostgreSQL</li><li>Prometheus · Grafana</li><li>Docker Compose</li><li class="en">124 automated tests</li><li class="vi">124 test tự động</li>
-      </ul>
-      <div class="more">
-        <a href="https://github.com/hmm0214/trustwatch"><span class="en">Repository</span><span class="vi">Repository</span> →</a>
-        <a href="https://github.com/hmm0214/trustwatch/blob/master/docs/decisions.md"><span class="en">Design decisions</span><span class="vi">Quyết định thiết kế</span></a>
-        <a href="https://github.com/hmm0214/trustwatch/tree/master/experiments/results"><span class="en">Experiment reports</span><span class="vi">Báo cáo thực nghiệm</span></a>
-      </div>
-    </article>
-  </div>
+<section class="band dawn" id="skills"><div class="wrap">
+<h2><span class="en">Tools I have run myself</span><span class="vi">Công cụ tôi đã tự vận hành</span></h2>
+<dl class="skills"><div><dt>SIEM</dt><dd>Wazuh, Elastic Security (ES|QL), Splunk Enterprise (SPL)</dd></div><div><dt><span class="en">Detection engineering</span><span class="vi">Viết luật phát hiện</span></dt><dd>Sigma, pySigma, Wazuh / Suricata rules, MITRE ATT&amp;CK, GitHub Actions</dd></div><div><dt><span class="en">EDR, hunting, DFIR</span><span class="vi">EDR, threat hunting, DFIR</span></dt><dd>Elastic Defend, Sysmon, Velociraptor, Volatility 3, YARA</dd></div><div><dt><span class="en">Incident response</span><span class="vi">Ứng phó sự cố</span></dt><dd>Shuffle SOAR, DFIR-IRIS, AbuseIPDB, VirusTotal, NIST SP 800-61 playbooks</dd></div><div><dt><span class="en">Attack simulation</span><span class="vi">Giả lập tấn công</span></dt><dd>Kali, Impacket, NetExec, BloodHound, Atomic Red Team, Nmap, Hydra</dd></div><div><dt><span class="en">Network and cloud</span><span class="vi">Mạng và cloud</span></dt><dd>OPNsense, Suricata, Nginx, AWS CloudTrail, S3, IAM</dd></div><div><dt><span class="en">Identity</span><span class="vi">Định danh</span></dt><dd>Active Directory, Kerberos, Group Policy, Keycloak, OPA</dd></div><div><dt><span class="en">Engineering</span><span class="vi">Lập trình</span></dt><dd>Python, PowerShell, Bash, FastAPI, Docker, Git, Linux, Windows Server</dd></div></dl>
+<div class="edu"><h3><span class="en">University of Science, VNU-HCM</span><span class="vi">Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM</span></h3><p class="en">Bachelor of Information Technology, expected 2027. Vietnamese native; comfortable reading technical English.</p><p class="vi">Cử nhân Công nghệ Thông tin, dự kiến 2027. Tiếng Việt bản ngữ, đọc tốt tài liệu kỹ thuật tiếng Anh.</p></div>
+</div></section>
 </main>
 
-<section class="band how" id="how">
-  <div class="wrap">
-    <p class="kicker"><span class="en">How I work</span><span class="vi">Cách tôi làm việc</span></p>
-    <h2 class="en">I treat detections the way developers treat code</h2>
-    <h2 class="vi">Tôi đối xử với luật phát hiện như lập trình viên đối xử với mã nguồn</h2>
-    <div class="grid">
-      <div style="--c:var(--green)"><h3 class="en">Test every rule</h3><h3 class="vi">Kiểm thử mọi luật</h3><p class="en">93 Wazuh test cases and positive and negative samples for every Sigma rule, run before a rule is deployed.</p><p class="vi">93 ca kiểm thử Wazuh, mẫu dương và âm cho từng luật Sigma, chạy trước khi triển khai luật.</p></div>
-      <div style="--c:var(--red)"><h3 class="en">Attack to verify</h3><h3 class="vi">Tấn công để kiểm chứng</h3><p class="en">I re-run the attack to see the rule fire, with Kali, Impacket, BloodHound and Atomic Red Team.</p><p class="vi">Tôi chạy lại đòn tấn công để thấy luật kích hoạt, bằng Kali, Impacket, BloodHound và Atomic Red Team.</p></div>
-      <div style="--c:var(--blue)"><h3 class="en">Measure, don't assume</h3><h3 class="vi">Đo đạc, không đoán</h3><p class="en">Throughput ceilings, latency percentiles, confidence intervals. When a fix fails, I roll it back and write down why.</p><p class="vi">Giới hạn thông lượng, độ trễ phân vị, khoảng tin cậy. Khi một cách sửa thất bại, tôi rollback và ghi lại lý do.</p></div>
-      <div style="--c:var(--amber)"><h3 class="en">Write it down</h3><h3 class="vi">Ghi chép đầy đủ</h3><p class="en">Change records, incident reports, SOPs and playbooks, so the next analyst on shift can pick up where I left off.</p><p class="vi">Change record, báo cáo sự cố, SOP và playbook, để analyst ca sau tiếp tục được ngay công việc.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="skills">
-  <div class="wrap">
-    <p class="kicker"><span class="en">Skills</span><span class="vi">Kỹ năng</span></p>
-    <h2 class="en">Tools I have run in my own labs</h2>
-    <h2 class="vi">Công cụ tôi đã tự vận hành trong lab</h2>
-    <dl class="skills">
-      <div class="sk" style="--c:var(--green)"><dt>SIEM</dt><dd>Wazuh (decoders, rules, indexer API) · Elastic Security (ES|QL, Kibana Spaces, Fleet) · Splunk Enterprise (SPL, alerts, dashboards)</dd></div>
-      <div class="sk" style="--c:var(--green)"><dt>Detection engineering</dt><dd>Sigma · pySigma · Wazuh rules · Suricata rules · MITRE ATT&amp;CK mapping · Detection-as-Code with GitHub Actions</dd></div>
-      <div class="sk" style="--c:var(--red)"><dt class="en">EDR, hunting and DFIR</dt><dt class="vi">EDR, threat hunting, DFIR</dt><dd>Elastic Defend · Sysmon · Velociraptor (VQL) · Volatility 3 · YARA · Windows event logs</dd></div>
-      <div class="sk" style="--c:var(--red)"><dt class="en">SOAR and incident response</dt><dt class="vi">SOAR và ứng phó sự cố</dt><dd>Shuffle · DFIR-IRIS · AbuseIPDB / VirusTotal enrichment · NIST SP 800-61 playbooks · incident reports</dd></div>
-      <div class="sk" style="--c:var(--red)"><dt class="en">Adversary emulation</dt><dt class="vi">Giả lập tấn công</dt><dd>Kali Linux · Impacket · NetExec · BloodHound · Atomic Red Team · Nmap · Hydra</dd></div>
-      <div class="sk" style="--c:var(--amber)"><dt class="en">Network and cloud</dt><dt class="vi">Mạng và cloud</dt><dd>OPNsense · Suricata IDS · network segmentation · Nginx · AWS CloudTrail, S3, IAM</dd></div>
-      <div class="sk" style="--c:var(--blue)"><dt class="en">Identity and Zero Trust</dt><dt class="vi">Danh tính và Zero Trust</dt><dd>Active Directory · Kerberos · Group Policy · Keycloak (OIDC, TOTP MFA) · OPA / Rego · NIST SP 800-207</dd></div>
-      <div class="sk" style="--c:var(--blue)"><dt class="en">Engineering</dt><dt class="vi">Lập trình và tự động hóa</dt><dd>Python (FastAPI, REST APIs, WinRM, SSH) · PowerShell · Bash · Docker · Git · Linux · Windows Server</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="band edu" id="education" style="padding-top:0">
-  <div class="wrap">
-    <p class="kicker"><span class="en">Education</span><span class="vi">Học vấn</span></p>
-    <h2 class="en">Graduating in 2027</h2>
-    <h2 class="vi">Tốt nghiệp năm 2027</h2>
-    <div class="cols">
-      <div class="card">
-        <p class="h4 en">University of Science, VNU-HCM</p><p class="h4 vi">Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM</p>
-        <p class="en">Bachelor of Information Technology, Faculty of Information Technology</p>
-        <p class="vi">Cử nhân Công nghệ Thông tin, Khoa Công nghệ Thông tin</p>
-        <p class="m en">Expected 2027 · Thesis defence March 2027</p>
-        <p class="m vi">Dự kiến 2027 · Bảo vệ khóa luận tháng 3/2027</p>
-      </div>
-      <div class="card">
-        <p class="h4 en">Thesis</p><p class="h4 vi">Khóa luận</p>
-        <p>Zero Trust Secure Access System with Risk-Based Continuous Authentication</p>
-        <p class="m en">Languages: Vietnamese (native), English (comfortable reading technical documentation).</p>
-        <p class="m vi">Ngôn ngữ: Tiếng Việt (bản ngữ), tiếng Anh (đọc tốt tài liệu kỹ thuật).</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band contact" id="contact">
-  <div class="stripes" aria-hidden="true"><i style="background:var(--red)"></i><i style="background:var(--amber)"></i><i style="background:var(--green)"></i><i style="background:var(--blue)"></i></div>
-  <div class="wrap" style="position:relative">
-    <h2 class="en">Hiring for a SOC team?</h2>
-    <h2 class="vi">Đội SOC của bạn đang tuyển người?</h2>
-    <p class="en" style="margin-top:16px">I'd be glad to walk you through any of these labs, live or over a call.</p>
-    <p class="vi" style="margin-top:16px">Tôi rất sẵn lòng trình bày chi tiết bất kỳ lab nào ở trên, trực tiếp hoặc qua cuộc gọi.</p>
-    <a class="mail" href="mailto:nguyentuankietk43@gmail.com">nguyentuankietk43@gmail.com</a>
-    <div class="cta">
-      <a class="btn solid" href="mailto:nguyentuankietk43@gmail.com"><span class="en">Send an email</span><span class="vi">Gửi email</span></a>
-      <button class="btn" type="button" id="copy"><span class="en">Copy address</span><span class="vi">Sao chép email</span></button>
-      <a class="btn" href="https://github.com/hmm0214">github.com/hmm0214</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <span>© 2026 Nguyễn Tuấn Kiệt</span>
-  <span class="en">All attacks ran only against systems I own, in isolated lab networks.</span>
-  <span class="vi">Mọi cuộc tấn công chỉ thực hiện trên hệ thống của tôi, trong mạng lab cô lập.</span>
-</footer>
-
-<dialog id="box"><button type="button" id="box-x" aria-label="Close">×</button><img id="box-img" alt=""><p id="box-t"></p></dialog>
+<section class="end" id="contact"><div class="txt">
+<h2><span class="en">Need someone on the night shift?</span><span class="vi">Cần người trực ca đêm?</span></h2>
+<p class="en lead">I would be glad to walk you through any of these labs, live or on a call.</p><p class="vi lead">Tôi sẵn lòng trình bày bất kỳ lab nào ở trên, trực tiếp hoặc qua cuộc gọi.</p>
+<a class="mail" href="mailto:nguyentuankietk43@gmail.com">nguyentuankietk43<wbr>@gmail.com</a>
+<div class="cta"><button class="btn solid" type="button" id="copy"><span class="en">Copy address</span><span class="vi">Sao chép email</span></button><a class="btn" href="https://github.com/hmm0214">github.com/hmm0214</a></div>
+</div><footer><span>© 2026 Nguyễn Tuấn Kiệt</span><span class="en">Every attack ran only on systems I own, in isolated lab networks.</span><span class="vi">Mọi cuộc tấn công chỉ chạy trên hệ thống của tôi, trong mạng lab cô lập.</span></footer></section>
 </body>
 </html>
