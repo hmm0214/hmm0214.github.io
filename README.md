@@ -8,3 +8,5 @@ Personal portfolio of Kiet Nguyen (Nguyễn Tuấn Kiệt), SOC analyst candidat
   [wazuh-soc-lab](https://github.com/hmm0214/wazuh-soc-lab),
   [mssp-detection-lab](https://github.com/hmm0214/mssp-detection-lab),
   [trustwatch](https://github.com/hmm0214/trustwatch).
+
+After changing the CSS or JS, run `python stamp.py` before committing. It refreshes the version in their URLs so browsers do not mix old cached files with a new page.
