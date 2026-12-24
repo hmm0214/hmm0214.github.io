@@ -1,0 +1,10 @@
+# hmm0214.github.io
+
+Personal portfolio of Kiet Nguyen (Nguyễn Tuấn Kiệt), SOC analyst candidate. Live at **https://hmm0214.github.io**.
+
+- Single static page (`index.html`), no build step, bilingual EN/VI.
+- Link to the Vietnamese version directly with `?lang=vi`.
+- Screenshots and diagrams in `assets/img/` come from the public project repos:
+  [wazuh-soc-lab](https://github.com/hmm0214/wazuh-soc-lab),
+  [mssp-detection-lab](https://github.com/hmm0214/mssp-detection-lab),
+  [trustwatch](https://github.com/hmm0214/trustwatch).
