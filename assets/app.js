@@ -19,7 +19,7 @@
 
   // the monitoring screen: rows arrive one by one, then it stays still long enough to read
   const scr = $('scr'), rows = [...scr.querySelectorAll('li')]; let timers = [], seen = true;
-  const show = n => { rows.forEach((r, i) => r.classList.toggle('on', i < n)); scr.classList.toggle('red', n > 2); };
+  const show = n => { rows.forEach((r, i) => r.classList.toggle('on', i < n)); scr.classList.toggle('red', n > 2); scr.classList.toggle('sent', n > 3); };
   const play = () => { timers.forEach(clearTimeout); timers = [300, 1500, 3000, 4600].map((t, i) => setTimeout(show, t, i + 1)); show(0); timers.push(setTimeout(() => seen ? play() : timers.push(setInterval(() => seen && play(), 800)), 12500)); };
   if (calm) show(4); else { new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(scr); play(); }
 
@@ -51,8 +51,8 @@
     let d = '', v = 0, k = -1; run.forEach((r, i) => { if (T >= r[0]) { k = i; } });
     for (let t = 42; t <= Math.min(T, 56); t += .1) { const i = t < 52 ? 0 : t < 54 ? 1 : 2, a = run[i], b = run[i + 1]; v = b ? a[1] + (b[1] - a[1]) * clamp((t - a[0]) / (b[0] - a[0])) : 100; d += (d ? 'L' : 'M') + X(t).toFixed(1) + ',' + Y(v).toFixed(1); }
     const x = X(clamp(T, 42, 56));
-    plot.innerHTML = `<rect x="0" y="${Y(100)}" width="${W}" height="${Y(85) - Y(100)}" fill="#6d1c0e"/>` + lim.map(([n, e, vi]) => `<path d="M0,${Y(n)}H${W}" stroke="currentColor" stroke-opacity=".38"/><text x="8" y="${Y(n) - 7}">${root.dataset.lang === 'vi' ? vi : e}</text>`).join('') + (W < 500 ? [42, 48, 54] : [42, 46, 50, 54]).map(t => `<text x="${X(t)}" y="${H - 8}" text-anchor="${t === 42 ? 'start' : 'middle'}">19:18:${t}</text>`).join('') +
-      (d ? `<path d="${d}L${x},${B}L${X(42)},${B}Z" fill="#ffcf73" fill-opacity=".2"/><path d="${d}" fill="none" stroke="#ffcf73" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>` : '') + run.map(r => T >= r[0] ? `<circle cx="${X(r[0])}" cy="${Y(r[1])}" r="10" fill="#a5341f" stroke="#ffcf73" stroke-width="5"/><text x="${X(r[0]) + (r[0] === 54 ? 0 : 14)}" y="${Y(r[1]) + (r[0] === 54 ? -20 : 32)}" text-anchor="${r[0] === 54 ? 'middle' : 'start'}" style="font-size:20px;font-weight:600">${r[1]}</text>` : '').join('');
+    plot.innerHTML = `<rect x="0" y="${Y(100)}" width="${W}" height="${Y(85) - Y(100)}" fill="#ffd9d5"/>` + lim.map(([n, e, vi]) => `<path d="M0,${Y(n)}H${W}" stroke="currentColor" stroke-opacity=".38"/><text x="8" y="${Y(n) - 7}">${root.dataset.lang === 'vi' ? vi : e}</text>`).join('') + (W < 500 ? [42, 48, 54] : [42, 46, 50, 54]).map(t => `<text x="${X(t)}" y="${H - 8}" text-anchor="${t === 42 ? 'start' : 'middle'}">19:18:${t}</text>`).join('') +
+      (d ? `<path d="${d}L${x},${B}L${X(42)},${B}Z" fill="#e5392e" fill-opacity=".12"/><path d="${d}" fill="none" stroke="#e5392e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>` : '') + run.map(r => T >= r[0] ? `<circle cx="${X(r[0])}" cy="${Y(r[1])}" r="10" fill="#fff" stroke="#e5392e" stroke-width="5"/><text x="${X(r[0]) + (r[0] === 54 ? 0 : 14)}" y="${Y(r[1]) + (r[0] === 54 ? -20 : 32)}" text-anchor="${r[0] === 54 ? 'middle' : 'start'}" style="font-size:20px;font-weight:600">${r[1]}</text>` : '').join('');
     const s = run[Math.max(0, k)]; $('risk').textContent = s[1]; if ($('dec').dataset.k !== String(s[1])) { $('dec').dataset.k = s[1]; $('dec').innerHTML = two(...s[2]); $('why').innerHTML = two(s[3], s[4]); }
   };
   const replay = () => { cancelAnimationFrame(raf); if (calm) { T = 56; return draw(); } const t0 = performance.now(), go = t => { T = 42 + Math.max(0, t - t0) / 1000 * 1.9; if (T > 56) T = 56; draw(); if (T < 56) raf = requestAnimationFrame(go); }; T = 42; raf = requestAnimationFrame(go); };
@@ -60,7 +60,7 @@
 
   // reveals
   const once = (els, f, o) => { const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); f(e.target); } }, o); els.forEach(e => io.observe(e)); };
-  const rv = all('.facts>div,.how>li,.qa>div,.res,.team,.skills>div,.band h2'); rv.forEach(e => e.classList.add('rv')); once(rv, e => e.classList.add('in'), {rootMargin: '0px 0px -7% 0px'}); all('.tec').forEach(d => d.ontoggle = () => { draw(); if (d.open && d.contains(plot)) replay(); }); 
+  const rv = all('.stats>li,.how>li,.proj,.res,.skills>div'); rv.forEach(e => e.classList.add('rv')); once(rv, e => e.classList.add('in'), {rootMargin: '0px 0px -7% 0px'}); all('.tec').forEach(d => d.ontoggle = () => { draw(); if (d.open && d.contains(plot)) replay(); }); 
 
   // copy address
   $('copy').onclick = async e => {
